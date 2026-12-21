@@ -4,10 +4,14 @@
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Web Server](https://img.shields.io/badge/Web_Server-kaabil.net%2Fminpred-0f766e.svg)](https://kaabil.net/minpred)
+[![Documentation](https://img.shields.io/badge/Docs-Package_%26_API_Manual-122628.svg)](https://kaabil.net/minpred/help?tab=package)
 
 **MINpred** is an alignment-free, four-phase hierarchical deep-learning package for identifying and classifying microbial and soil nitrogen-mineralization enzymes down to four-digit Enzyme Commission (EC) numbers. It couples overlap-averaged representations from the frozen 650-million-parameter **ESM-2** protein language model (`facebook/esm2_t33_650M_UR50D`) with regularized multilayer perceptrons (`minpred_mlp`) trained with decoupled **AdamW** on single-linkage homology-disjoint UniProtKB/Swiss-Prot splits.
 
 All **13 release Keras 3 checkpoints (`.keras`) and fold-fit feature scalers (`.npz`)** are bundled directly inside the Python package and verified via SHA-256 checksums — no separate model download step is required.
+
+- **Web Server:** https://kaabil.net/minpred
+- **Documentation (Standalone CLI, TSV Schemas & Python API):** https://kaabil.net/minpred/help?tab=package
 
 ---
 
