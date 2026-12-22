@@ -7,7 +7,7 @@
   "embedding_dim": 1280,
   "window_size": 1022,
   "window_stride": 511,
-  "repository": "https://github.com/usubioinfo/minpred",
+  "repository": "https://github.com/navduhan/minpred",
   "models": {
     "phase1": {
       "phase": 1,

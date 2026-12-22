@@ -1,6 +1,6 @@
 # MINpred
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/usubioinfo/minpred/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/navduhan/minpred/releases/tag/v1.0.0)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Web Server](https://img.shields.io/badge/Web_Server-kaabil.net%2Fminpred-0f766e.svg)](https://kaabil.net/minpred)
@@ -32,18 +32,24 @@ MINpred uses modern **PEP 621 / Hatchling** `src/` packaging and requires **Pyth
 
 ### Install with `uv` (recommended)
 ```bash
+git clone https://github.com/navduhan/minpred.git
+cd minpred
 uv sync --python 3.12
 uv run minpred models-status
 ```
 
 ### Install with `pip`
 ```bash
+git clone https://github.com/navduhan/minpred.git
+cd minpred
 pip install .
 minpred models-status
 ```
 
 ### Install with Conda / Mamba (includes `TransDecoder` for nucleotide inputs)
 ```bash
+git clone https://github.com/navduhan/minpred.git
+cd minpred
 conda env create -f minpred_environment.yml
 conda activate minpred
 minpred models-status

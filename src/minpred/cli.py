@@ -72,7 +72,7 @@ def build_parser(version: str = __version__) -> argparse.ArgumentParser:
             "  minpred -i transcripts.fasta -o MINpred_nucl -t nucleotide\n\n"
             "Author:  Naveen Duhan <naveen.duhan@usu.edu>\n"
             "Lab:     KAABiL, Utah State University (https://kaabil.net)\n"
-            "License: MIT (https://github.com/usubioinfo/minpred)"
+            "License: MIT (https://github.com/navduhan/minpred)"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

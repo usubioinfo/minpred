@@ -66,8 +66,8 @@ minpred = "minpred.cli:main"
 [project.urls]
 Homepage = "https://kaabil.net/minpred"
 Documentation = "https://kaabil.net/minpred/help?tab=package"
-Repository = "https://github.com/usubioinfo/minpred"
-Issues = "https://github.com/usubioinfo/minpred/issues"
+Repository = "https://github.com/navduhan/minpred"
+Issues = "https://github.com/navduhan/minpred/issues"
 
 [tool.hatch.build]
 artifacts = [

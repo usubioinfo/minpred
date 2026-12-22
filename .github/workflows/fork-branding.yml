@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 Naveen Duhan <naveen.duhan@usu.edu>
+# SPDX-License-Identifier: MIT
+name: Sync Fork Repository Links
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rewrite-repo-links:
+    if: github.repository_owner != 'navduhan'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Rewrite upstream GitHub URLs to fork owner
+        env:
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          target_repo = os.environ["TARGET_REPO"]
+          repo_name = target_repo.split("/", 1)[1]
+          src = f"github.com/navduhan/{repo_name}"
+          dst = f"github.com/{target_repo}"
+
+          candidates = [
+              "README.md",
+              "pyproject.toml",
+              "CITATION.cff",
+              "src/minpred/cli.py",
+              "src/minpred/models/model_manifest.json",
+          ]
+          changed = []
+          for rel in candidates:
+              path = Path(rel)
+              if path.is_file():
+                  text = path.read_text(encoding="utf-8")
+                  if src in text:
+                      path.write_text(text.replace(src, dst), encoding="utf-8")
+                      changed.append(rel)
+          print("Updated files:", changed)
+          PY
+
+      - name: Commit and push fork URLs if needed
+        run: |
+          if git diff --quiet; then
+            echo "All repository URLs already match ${{ github.repository }}."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -m "Update repository URLs for ${{ github.repository }}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
